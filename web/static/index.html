@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Georgian Joker</title>
+    <link rel="stylesheet" href="/web/styles.css?v=6">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Joker</h1>
+          <p>Georgian card game</p>
+        </div>
+        <div class="match-meta" id="matchMeta">Loading match</div>
+        <div class="top-actions">
+          <select id="difficultySelect" aria-label="AI difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal">Normal</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+          </select>
+          <button type="button" id="newGameButton">New</button>
+        </div>
+      </header>
+
+      <section class="table-shell">
+        <aside class="side-panel">
+          <div class="trump-panel" id="trumpCard"></div>
+          <h2>Scores</h2>
+          <div id="scoreList" class="score-list"></div>
+          <div id="teamScores" class="team-scores" hidden></div>
+          <h2>Last Hands</h2>
+          <div id="historyList" class="history-list"></div>
+        </aside>
+
+        <section class="table" aria-label="Game table">
+          <div class="seat seat-top" id="seat2"></div>
+          <div class="seat seat-left" id="seat1"></div>
+          <div class="seat seat-right" id="seat3"></div>
+          <div class="center-play">
+            <div class="trick-area" id="trickArea"></div>
+          </div>
+          <div class="status-panel">
+            <div id="phaseLabel" class="phase-label">Starting</div>
+            <div id="message" class="message">Preparing the table.</div>
+            <div id="actionPanel" class="action-panel"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="hand-zone">
+        <div class="seat seat-human" id="seat0"></div>
+        <div id="humanHand" class="human-hand" aria-label="Your hand"></div>
+      </section>
+    </main>
+
+    <dialog id="newGameDialog" class="setup-dialog">
+      <form method="dialog" id="newGameForm">
+        <h2>New Game</h2>
+        <label>
+          Mode
+          <select name="mode">
+            <option value="standard">Standard, 24 hands</option>
+            <option value="only_nines">Only 9s, 16 hands</option>
+          </select>
+        </label>
+        <label>
+          AI difficulty
+          <select name="difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+          </select>
+        </label>
+        <label>
+          ხიშტი penalty
+          <input name="xistiPenalty" type="number" min="0" step="50" value="200">
+        </label>
+        <label class="checkbox-row">
+          <input name="pairs" type="checkbox">
+          <span>Play in pairs</span>
+        </label>
+        <label class="checkbox-row">
+          <input name="perfectSetBonus" type="checkbox" checked>
+          <span>Perfect-set bonus</span>
+        </label>
+        <label class="checkbox-row">
+          <input name="trumplessBias" type="checkbox" checked>
+          <span>Trumpless AI bias</span>
+        </label>
+        <div class="dialog-actions">
+          <button type="button" id="cancelDialogButton">Cancel</button>
+          <button type="submit">Start</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="jokerDialog" class="setup-dialog">
+      <form method="dialog" id="jokerForm">
+        <h2>Play Joker</h2>
+        <input type="hidden" name="card">
+        <label>
+          Declaration
+          <select name="jokerHigh">
+            <option value="true">High Joker</option>
+            <option value="false">Low Joker</option>
+          </select>
+        </label>
+        <label id="jokerSuitLabel">
+          Led suit
+          <select name="declaredSuit">
+            <option value="H">Hearts</option>
+            <option value="D">Diamonds</option>
+            <option value="C">Clubs</option>
+            <option value="S">Spades</option>
+          </select>
+        </label>
+        <div class="dialog-actions">
+          <button type="button" id="cancelJokerButton">Cancel</button>
+          <button type="submit">Play</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/web/app.js?v=6"></script>
+  </body>
+</html>

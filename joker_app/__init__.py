@@ -1,0 +1,2 @@
+"""Georgian Joker desktop prototype."""
+
